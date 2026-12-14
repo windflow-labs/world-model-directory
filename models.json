@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-03",
-  "methodology": "Alphabetical directory, not a ranking. Controls summarize primary sources. Real-time labels describe author claims, not verified performance. License labels refer to selected weight model cards; unresolved conflicts are explicit. Listed endpoints do not guarantee access or live capacity.",
+  "updatedAt": "2026-12-14",
+  "methodology": "An alphabetical directory of model releases. Each row gives its own review date. Real-time labels describe author claims. License declarations apply to the selected weights and may differ across components. Historical entries retain their sources when access changes. Listed destinations do not guarantee live capacity.",
   "providers": [
     {
       "name": "fal",
@@ -59,11 +59,11 @@
     },
     {
       "id": "abot-world",
-      "name": "ABot-World",
+      "name": "ABot-World 0 (5B-LF)",
       "organization": "AMAP CV Lab, Alibaba",
       "released": "2026-07",
       "category": "Navigation",
-      "summary": "ABot-World turns a starting image into a world you move through with action inputs, generated frame by frame with no fixed end. Its authors target desktop hardware rather than data-center clusters, and the weights are Apache-2.0.",
+      "summary": "ABot-World 0 uses the 5B LongForcing checkpoint to extend a scene from a single image as the player moves. The original release follows actions throughout the rollout. Live prompt switching is a feature of the later 0.5 generation.",
       "controls": "Image and action-conditioned generation",
       "controlsDetail": [
         "A starting image",
@@ -80,8 +80,8 @@
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
-          "label": "Project source",
-          "url": "https://github.com/amap-cvlab/ABot-World"
+          "label": "Original release instructions",
+          "url": "https://github.com/amap-cvlab/ABot-World/blob/main/README-v0.md"
         },
         {
           "label": "Weights and model card",
@@ -97,18 +97,110 @@
         {
           "name": "Windflow",
           "url": "https://windflow.online/models/abot-world-0-5b",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "note": "The original 5B profile accepts movement and camera controls. Check beta access before starting a session."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "abot-world-0-5-halo",
+      "name": "ABot-World 0.5 Halo",
+      "organization": "AMAP CV Lab, Alibaba",
+      "released": "2026-11-25",
+      "category": "Navigation",
+      "summary": "Halo generates a third-person world with synchronized sound. The 30B model carries changes from one action into the next, so an earlier collision can affect the rest of the scene.",
+      "controls": "Character movement, camera direction and live events with synchronized audio",
+      "controlsDetail": [
+        "A starting scene and optional character references",
+        "Movement, look and character actions"
+      ],
+      "weights": "Not published in cited source",
+      "weightsUrl": null,
+      "weightLicense": "No public weight license verified",
+      "commercial": "Service terms",
+      "licenseNote": "Check the terms of the selected service for permitted uses and rights to generated content. Access does not grant rights to model weights.",
+      "realtime": "Author claim",
+      "realtimeDetail": "AMAP reports 24 fps with synchronized audio at 480p or 720p, depending on the configuration.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "ABot-World 0.5 project",
+          "url": "https://github.com/amap-cvlab/ABot-World"
+        },
+        {
+          "label": "Technical report",
+          "url": "https://arxiv.org/abs/2612.05986"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "Reactor",
+          "url": "https://www.reactor.inc/models/abot-world-halo",
+          "note": "The hosted controls include movement, look, jump and crouch. Feature support can differ from the research release."
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "abot-world-0-5-iris",
+      "name": "ABot-World 0.5 Iris",
+      "organization": "AMAP CV Lab, Alibaba",
+      "released": "2026-11-24",
+      "category": "Navigation",
+      "summary": "Iris is the downloadable 5B member of the ABot-World 0.5 family. You can move a character and change the prompt during a rollout, or trigger a short event and continue exploring its effects.",
+      "controls": "WASD movement, IJKL look, prompt switching and timed events",
+      "controlsDetail": [
+        "A starting scene",
+        "WASD for movement and IJKL for looking around",
+        "Text changes and short event prompts during generation"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris",
+      "weightLicense": "apache-2.0",
+      "commercial": "Permissive license declared",
+      "licenseNote": "The declaration covers the selected Iris checkpoint. Check separate components and rights to character references before redistribution.",
+      "realtime": "Author claim",
+      "realtimeDetail": "AMAP reports 21 fps for Iris. The separate Halo release adds synchronized audio.",
+      "howToRun": [
+        "Follow the ABot-World environment instructions and download acvlab/ABot-World-0-5-5B-Iris under checkpoints/.",
+        "Run bash web_client/run.sh and select an example scene.",
+        "Start the stream, then move with WASD and look with IJKL."
+      ],
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris"
+        },
+        {
+          "label": "ABot-World 0.5 project",
+          "url": "https://github.com/amap-cvlab/ABot-World"
+        },
+        {
+          "label": "Technical report",
+          "url": "https://arxiv.org/abs/2612.05986"
+        },
+        {
+          "label": "Checkpoint license",
+          "url": "https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris/blob/main/LICENSE"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "ABot World Studio",
+          "url": "https://abot-world.amap.com/",
+          "note": "AMAP links this studio for Iris. Confirm the selected model and account requirements in the app."
+        }
+      ],
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "agora",
-      "name": "Agora (Odyssey)",
+      "name": "Agora-1 (Odyssey)",
       "organization": "Odyssey",
       "released": "2026-05-18",
       "category": "Games",
-      "summary": "Agora is Odyssey's multiplayer world model: up to four players act in the same generated world, and the model renders what each of them sees. The first public demo was a GoldenEye-style deathmatch; a newer version is playable on Odyssey's site.",
+      "summary": "Agora-1 generated a separate view of one shared environment for each of up to four participants. Odyssey later expanded the number of participants and environments in Agora-2.",
       "controls": "Up to four players act in one shared generated world",
       "controlsDetail": [
         "Each player's movement and actions",
@@ -126,16 +218,50 @@
         {
           "label": "Official source",
           "url": "https://odyssey.systems/introducing-agora-1"
+        },
+        {
+          "label": "Agora-2 announcement",
+          "url": "https://odyssey.systems/introducing-agora-2"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14",
+      "archiveNote": "Odyssey's public preview now identifies itself as Agora-2. Access to Agora-1 could not be verified."
+    },
+    {
+      "id": "agora-2",
+      "name": "Agora-2 (Odyssey)",
+      "organization": "Odyssey",
+      "released": "2026-09-21",
+      "category": "Games",
+      "summary": "Agora-2 simulates a shared environment for up to 20 people and AI agents. Each participant's actions affect the views of others across multiple environments.",
+      "controls": "Movement and shared actions for up to 20 human or AI participants",
+      "controlsDetail": [
+        "Movement and interaction choices for each participant",
+        "Other participants acting in the same world"
+      ],
+      "weights": "Not published in cited source",
+      "weightsUrl": null,
+      "weightLicense": "No public weight license verified",
+      "commercial": "Service terms",
+      "licenseNote": "Check the terms of the selected service for permitted uses and rights to generated content. Access does not grant rights to model weights.",
+      "realtime": "Author claim",
+      "realtimeDetail": "Odyssey describes real-time interaction in a shared simulation with up to 20 participants.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Agora-2 announcement",
+          "url": "https://odyssey.systems/introducing-agora-2"
         }
       ],
       "tryAt": [
         {
-          "name": "Official",
+          "name": "Odyssey",
           "url": "https://agora.odyssey.systems/",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "note": "Playable research preview. The participant limit describes the model, and individual sessions may differ."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "alayaworld",
@@ -246,6 +372,118 @@
       "checkedAt": "2026-10-23"
     },
     {
+      "id": "cosmos3-nano-sim-auto",
+      "name": "Cosmos3 Nano Sim Auto",
+      "organization": "NVIDIA",
+      "released": "2026-10-20",
+      "category": "Driving",
+      "summary": "Sim Auto turns a driving scenario into synchronized camera views and optional LiDAR observations. A World Scenario Map renderer converts driving inputs into the controls needed by the model.",
+      "controls": "Scenario maps, driving inputs and optional LiDAR conditioning",
+      "controlsDetail": [
+        "A scene prompt and rendered World Scenario Map controls",
+        "Optional initial camera images",
+        "Aligned LiDAR controls for LiDAR output"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto",
+      "weightLicense": "OpenMDW-1.1",
+      "commercial": "Permissive license declared",
+      "licenseNote": "OpenMDW 1.1 permits commercial use. Redistributing model materials requires keeping the agreement and applicable notices of origin. Check any separately supplied components.",
+      "realtime": "Author claim",
+      "realtimeDetail": "NVIDIA describes real-time closed-loop driving simulation. View count and sensor configuration affect the workload.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto"
+        },
+        {
+          "label": "OpenMDW 1.1 license",
+          "url": "https://openmdw.ai/license/1-1/"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "cosmos3-nano-sim-bimanual",
+      "name": "Cosmos3 Nano Sim Bimanual",
+      "organization": "NVIDIA",
+      "released": "2026-10-20",
+      "category": "Robotics",
+      "summary": "Sim Bimanual predicts how the scene changes when two robot arms move or their grippers open and close. A rollout can alternate between manipulating objects and changing the camera view.",
+      "controls": "Two arm poses, gripper inputs and camera trajectories",
+      "controlsDetail": [
+        "An initial image and optional scene description",
+        "Arm poses and gripper states",
+        "Camera trajectories between manipulation steps"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "weightLicense": "OpenMDW-1.1",
+      "commercial": "Permissive license declared",
+      "licenseNote": "OpenMDW 1.1 permits commercial use. Redistributing model materials requires keeping the agreement and applicable notices of origin. Check any separately supplied components.",
+      "realtime": "Unverified",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual"
+        },
+        {
+          "label": "OpenMDW 1.1 license",
+          "url": "https://openmdw.ai/license/1-1/"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "Reactor",
+          "url": "https://docs.reactor.inc/robotics/cosmos/nano-sim-bimanual/overview",
+          "note": "The hosted interface documents AgiBot poses and gripper controls."
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "cosmos3-nano-sim-transfer",
+      "name": "Cosmos3 Nano Sim Transfer",
+      "organization": "NVIDIA",
+      "released": "2026-10-20",
+      "category": "Physical simulation",
+      "summary": "Sim Transfer turns simulator outputs such as depth maps into RGB observations for a robot policy. The simulator supplies the geometry and motion, while a text prompt specifies the appearance.",
+      "controls": "Simulator depth, segmentation, edges or blurred frames plus text",
+      "controlsDetail": [
+        "A sequence of visual controls rendered by a simulator",
+        "A prompt describing the scene and lighting"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer",
+      "weightLicense": "OpenMDW-1.1",
+      "commercial": "Permissive license declared",
+      "licenseNote": "OpenMDW 1.1 permits commercial use. Redistributing model materials requires keeping the agreement and applicable notices of origin. Check any separately supplied components.",
+      "realtime": "Author claim",
+      "realtimeDetail": "NVIDIA describes real-time integration with simulators such as Isaac Lab. Policy execution and simulator stepping add their own cost.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer"
+        },
+        {
+          "label": "OpenMDW 1.1 license",
+          "url": "https://openmdw.ai/license/1-1/"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "Reactor",
+          "url": "https://docs.reactor.inc/robotics/cosmos/nano-sim-transfer/overview",
+          "note": "The hosted guide covers depth inputs and recorded control videos. Use observation frames for evaluation."
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "ctrl-world",
       "name": "Ctrl-World",
       "organization": "Stanford University and Tsinghua University",
@@ -348,6 +586,50 @@
       "checkedAt": "2026-10-23"
     },
     {
+      "id": "dreamzero-droid",
+      "name": "DreamZero DROID",
+      "organization": "GEAR-Dreams",
+      "released": "2026-02",
+      "category": "Robotics",
+      "summary": "The DROID checkpoint predicts robot actions and future video together. Visual observations, the current robot state and a language instruction condition the joint prediction.",
+      "controls": "Camera views, robot state and task instructions",
+      "controlsDetail": [
+        "Visual context",
+        "Measured robot state",
+        "A task in natural language"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+      "weightLicense": "cc-by-nc-4.0",
+      "commercial": "Non-commercial",
+      "licenseNote": "The DROID checkpoint declares CC BY-NC 4.0. Check the Wan backbone and any separate provider agreement as well.",
+      "realtime": "Author claim",
+      "realtimeDetail": "The authors report roughly 7 Hz closed-loop control with DreamZero-Flash optimizations. This figure measures control frequency.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID"
+        },
+        {
+          "label": "Project code",
+          "url": "https://github.com/dreamzero0/dreamzero"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2602.15922"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "Reactor",
+          "url": "https://docs.reactor.inc/robotics/dreamzero/droid/overview",
+          "note": "The hosted policy returns an action chunk. Its API does not promise a video stream."
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "echo-memory",
       "name": "Echo-Memory",
       "organization": "JD Joy Future Academy",
@@ -412,9 +694,9 @@
       "weightsUrl": "https://huggingface.co/VAST-AI/EdenLive",
       "weightLicense": "Mixed component licenses",
       "commercial": "Custom terms",
-      "licenseNote": "The video pipeline's weights are Apache-2.0, with an MIT CLIP encoder and a vision encoder under Meta's DINOv3 License. The optional first-frame workbench uses FLUX.2 [klein] under a non-commercial license.",
+      "licenseNote": "The diffusion and decoder components use Apache-2.0. CLIP uses MIT and the vision encoder has DINOv3 terms. The optional FLUX.2 first-frame component is restricted to non-commercial, non-production use under its published license. The video pipeline can run without it.",
       "realtime": "Author claim",
-      "realtimeDetail": "24 fps or higher at 480p or 720p, minute-scale generation.",
+      "realtimeDetail": "VAST reports about 24.7 fps inference throughput for the optimized 5B pipeline at 1280 × 704. This excludes the client round trip.",
       "howToRun": [
         "Clone VAST-AI-Research/EdenLive, create a Python 3.10 conda environment, and install PyTorch and the pinned packages from the README.",
         "Download VAST-AI/EdenLive from Hugging Face.",
@@ -430,6 +712,10 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/VAST-AI/EdenLive"
+        },
+        {
+          "label": "Optional first-frame license",
+          "url": "https://huggingface.co/VAST-AI/EdenLive/blob/main/flux-c2f/LICENSE.md"
         }
       ],
       "tryAt": [
@@ -444,7 +730,7 @@
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "enerverse-ac",
@@ -490,7 +776,7 @@
       "organization": "Google DeepMind",
       "released": "2025-08-05",
       "category": "Navigation",
-      "summary": "Genie 3 generates a world from a text prompt and lets you move through it while it renders, with prompts that can change the world mid-session. It is available only as Project Genie, an experimental prototype in Google Labs; there are no weights or public API.",
+      "summary": "Genie 3 generates navigable environments from text and lets the user introduce events while exploring. Google demonstrated consistency over several minutes in the original research release.",
       "controls": "Prompted worlds and live navigation",
       "controlsDetail": [
         "A text prompt that creates the world",
@@ -503,22 +789,75 @@
       "commercial": "Service terms",
       "licenseNote": "Hosted service or research announcement. Service access does not grant a license to model weights.",
       "realtime": "Author claim",
-      "realtimeDetail": "720p at 20 to 24 fps.",
+      "realtimeDetail": "DeepMind reported 24 fps at 720p in its original announcement.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
-          "label": "Official source",
-          "url": "https://deepmind.google/models/genie/"
+          "label": "Genie 3 announcement",
+          "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/"
+        },
+        {
+          "label": "Project Genie access",
+          "url": "https://labs.google/projectgenie"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14",
+      "archiveNote": "Project Genie now uses Genie 4. Google does not list a Genie 3 selector on the current access page."
+    },
+    {
+      "id": "genie-4",
+      "name": "Genie 4",
+      "organization": "Google DeepMind",
+      "released": "2026-10-27",
+      "category": "Navigation",
+      "summary": "Genie 4 generates an interactive world with synchronized stereo sound. Move through a scene with the keyboard or describe a new event in words while the simulation continues.",
+      "controls": "Keyboard navigation and natural-language events with live stereo audio",
+      "controlsDetail": [
+        "A world description or reference image",
+        "WASD and arrow keys",
+        "Text instructions during the session"
+      ],
+      "weights": "Not published in cited source",
+      "weightsUrl": null,
+      "weightLicense": "No public weight license verified",
+      "commercial": "Service terms",
+      "licenseNote": "Check the terms of the selected service for permitted uses and rights to generated content. Access does not grant rights to model weights.",
+      "realtime": "Author claim",
+      "realtimeDetail": "Google documents 24 fps with 48 kHz stereo audio. Network delay affects the time between a key press and a visible response.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "DeepMind announcement",
+          "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
+        },
+        {
+          "label": "Model card",
+          "url": "https://deepmind.google/models/model-cards/genie-4/"
+        },
+        {
+          "label": "Interactions API guide",
+          "url": "https://aistudio.google.com/docs/genie"
         }
       ],
       "tryAt": [
         {
+          "name": "Google AI Studio",
+          "url": "https://aistudio.google.com/live?model=genie-4",
+          "note": "The Interactions API requires a paid-tier key. Call complete() to stop server-side generation and billing."
+        },
+        {
           "name": "Project Genie",
           "url": "https://labs.google/projectgenie",
-          "note": "Google Labs prototype; access is limited by Google."
+          "note": "Google Labs limits access by subscription and eligibility. Check current availability before planning a session."
+        },
+        {
+          "name": "Reactor",
+          "url": "https://www.reactor.inc/models/genie-4",
+          "note": "Third-party hosted controls and billing are specific to Reactor."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "genie-envisioner",
@@ -550,8 +889,8 @@
       "name": "Happy Oyster",
       "organization": "Alibaba Cloud Model Studio",
       "category": "Navigation",
-      "summary": "Happy Oyster builds a world from a paragraph of text in about half a minute, then streams it with sound in real time. Adventure mode lets you walk the world in first person; Directing mode lets you steer the story with text, voice or images.",
-      "controls": "Text, voice, images and first-person exploration",
+      "summary": "Happy Oyster generates a world from a scene description and streams it with sound. Adventure mode lets you move through the scene, while Directing mode lets you change the narrative. Reactor also lists an Acting mode.",
+      "controls": "First-person exploration, scene direction and character interaction",
       "controlsDetail": [
         "First-person movement and look (Adventure mode)",
         "Text, voice or image direction (Directing mode)"
@@ -572,11 +911,6 @@
       ],
       "tryAt": [
         {
-          "name": "fal",
-          "url": "https://fal.ai/happy-oyster",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
-        },
-        {
           "name": "Official",
           "url": "https://www.happyoyster.cn/",
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
@@ -587,7 +921,7 @@
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "helios",
@@ -820,7 +1154,7 @@
       "commercial": "Permissive license declared",
       "licenseNote": "The selected weight model card declares this license. Check the license text, dependencies and intended use before adoption.",
       "realtime": "Unverified",
-      "realtimeDetail": "Outputs 720×1280 at 24 fps from an 8-step distilled model.",
+      "realtimeDetail": "The project shows 24 fps video export and 4, 6 or 8 denoising steps. Export frame rate alone does not establish live generation speed.",
       "howToRun": [
         "Use the pre-packaged Docker image the README recommends, or install manually with uv sync --extra all.",
         "Download tencent/Hy-Nomas from Hugging Face.",
@@ -843,9 +1177,14 @@
           "name": "Official demo",
           "url": "https://hy-nomas.hy.tencent.com/",
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
+        },
+        {
+          "name": "Windflow",
+          "url": "https://windflow.online/models/hy-nomas",
+          "note": "Private beta with text and camera controls. Check the supported commands before starting."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "hy-world-2",
@@ -973,12 +1312,132 @@
       "checkedAt": "2026-11-03"
     },
     {
+      "id": "kyutai-dswm",
+      "name": "Kyutai DSWM (Dual-Stream World Model)",
+      "organization": "Kyutai",
+      "released": "2026-12",
+      "category": "Games",
+      "summary": "DSWM generates game state and video together from player actions. The same checkpoint can also draw frames from supplied states or recover a sequence of states from video.",
+      "controls": "Player actions, game state or video for joint and conditional prediction",
+      "controlsDetail": [
+        "Player actions for joint prediction",
+        "Known states for rendering or video for state recovery"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/kyutai/DSWM",
+      "weightLicense": "cc-by-nc-sa-4.0",
+      "commercial": "Non-commercial",
+      "licenseNote": "Kyutai releases the weights for non-commercial use with attribution and ShareAlike requirements. The video codec also requires separately licensed DINOv3 weights.",
+      "realtime": "Unverified",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/kyutai/DSWM"
+        },
+        {
+          "label": "Beyond Pixels project",
+          "url": "https://kyutai.org/beyondpixels/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.07837"
+        },
+        {
+          "label": "Weight license",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "kyutai-scwm",
+      "name": "Kyutai SCWM (State-Centric World Model)",
+      "organization": "Kyutai",
+      "released": "2026-12",
+      "category": "Games",
+      "summary": "SCWM separates simulation from rendering. A transition model predicts game state from actions and a neural renderer draws the view, so an agent can use the transition model alone when it only needs state.",
+      "controls": "Player actions and explicit game state with a separate renderer",
+      "controlsDetail": [
+        "A starting game state",
+        "A sequence of player actions"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/kyutai/SCWM",
+      "weightLicense": "cc-by-nc-sa-4.0",
+      "commercial": "Non-commercial",
+      "licenseNote": "Kyutai releases the weights for non-commercial use with attribution and ShareAlike requirements. The video codec also requires separately licensed DINOv3 weights.",
+      "realtime": "Unverified",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/kyutai/SCWM"
+        },
+        {
+          "label": "Beyond Pixels project",
+          "url": "https://kyutai.org/beyondpixels/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.07837"
+        },
+        {
+          "label": "Weight license",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "kyutai-vwm",
+      "name": "Kyutai VWM (Video World Model)",
+      "organization": "Kyutai",
+      "released": "2026-12",
+      "category": "Games",
+      "summary": "VWM predicts the next game frames from past frames and player actions. It provides a video-only baseline for comparing what the other Kyutai models gain from explicit game state.",
+      "controls": "Past video frames and player actions for pixel prediction",
+      "controlsDetail": [
+        "A window of game frames",
+        "Player actions aligned to the frames"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/kyutai/VWM",
+      "weightLicense": "cc-by-nc-sa-4.0",
+      "commercial": "Non-commercial",
+      "licenseNote": "Kyutai releases the weights for non-commercial use with attribution and ShareAlike requirements. The video codec also requires separately licensed DINOv3 weights.",
+      "realtime": "Unverified",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/kyutai/VWM"
+        },
+        {
+          "label": "Beyond Pixels project",
+          "url": "https://kyutai.org/beyondpixels/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.07837"
+        },
+        {
+          "label": "Weight license",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "lingbot-world",
       "name": "LingBot-World",
       "organization": "Robbyant (Ant Group)",
       "released": "2026-01",
       "category": "Navigation",
-      "summary": "LingBot-World is Robbyant's open world simulator built on a video generation model. You give it an image and steer with camera poses or action strings; its distilled Fast variant answers in under a second, and the weights are Apache-2.0.",
+      "summary": "LingBot-World generates navigable scenes from an image and camera controls. Robbyant publishes its Fast checkpoint for local use. Reactor retired its original LingBot endpoint on December 8, 2026 and directs users to LingBot World 2.",
       "controls": "Keyboard and camera controls",
       "controlsDetail": [
         "A starting image",
@@ -1007,16 +1466,14 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/robbyant/lingbot-world-fast"
-        }
-      ],
-      "tryAt": [
+        },
         {
-          "name": "Reactor",
-          "url": "https://www.reactor.inc/models/lingbot",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "label": "Reactor retirement notice",
+          "url": "https://docs.reactor.inc/model-api-reference/lingbot/overview"
         }
       ],
-      "checkedAt": "2026-10-23"
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "lingbot-world-v2",
@@ -1035,7 +1492,7 @@
       "weightsUrl": "https://huggingface.co/robbyant/lingbot-world-v2-1.3b-causal-fast",
       "weightLicense": "cc-by-nc-sa-4.0",
       "commercial": "Non-commercial",
-      "licenseNote": "CC BY-NC-SA 4.0 allows non-commercial use only, and anything built from the weights must carry the same license.",
+      "licenseNote": "The selected 1.3B causal Fast weights are for non-commercial use. CC BY-NC-SA 4.0 requires attribution and ShareAlike when sharing adaptations. Check the exact revision and any separate service agreement.",
       "realtime": "Author claim",
       "realtimeDetail": "A distilled real-time variant drives 720p streams at 60 fps.",
       "howToRun": [
@@ -1052,6 +1509,10 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/robbyant/lingbot-world-v2-1.3b-causal-fast"
+        },
+        {
+          "label": "Weight license terms",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         }
       ],
       "tryAt": [
@@ -1076,7 +1537,7 @@
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "longlive-2",
@@ -1406,7 +1867,7 @@
       "weightsUrl": "https://huggingface.co/MIN-Lab/minWM",
       "weightLicense": "mit",
       "commercial": "Conflicting sources",
-      "licenseNote": "Weight metadata says MIT; the framework README assigns Hunyuan-derived checkpoints Tencent community terms. Review the exact checkpoint.",
+      "licenseNote": "The weight card lists MIT. The project assigns HunyuanVideo 1.5 derivatives to the Tencent Hunyuan Community License, which has territorial restrictions. Resolve the exact checkpoint terms before use.",
       "realtime": "Author claim",
       "measurement": "Not independently measured for this directory",
       "sources": [
@@ -1417,10 +1878,14 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/MIN-Lab/minWM"
+        },
+        {
+          "label": "Hunyuan component terms",
+          "url": "https://github.com/shengshu-ai/minWM/blob/main/licenses/TENCENT_HUNYUAN_COMMUNITY_LICENSE.txt"
         }
       ],
       "tryAt": [],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "mirage-2",
@@ -1428,7 +1893,7 @@
       "organization": "Dynamics Lab",
       "released": "2025-08-21",
       "category": "Navigation",
-      "summary": "Mirage 2 turns an uploaded image into a world you can explore while it is generated. It is offered as a browser demo; no weights or API are listed.",
+      "summary": "Mirage 2 was presented as a browser experience that turns an image into an explorable scene. The remaining showcase describes the interaction but does not establish that generation is still available.",
       "controls": "Turn an image into a world explored in real time",
       "controlsDetail": [
         "An uploaded image as the starting world",
@@ -1439,27 +1904,26 @@
       "weightLicense": "No public weight license verified",
       "commercial": "Service terms",
       "licenseNote": "Hosted service or research announcement. Service access does not grant a license to model weights.",
-      "realtime": "Author claim",
-      "realtimeDetail": "Real-time generation; no figures published.",
+      "realtime": "Unverified",
+      "realtimeDetail": "The showcase describes real-time exploration. The original demo was unreachable during review.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
-          "label": "Official source",
+          "label": "Mirage 2 showcase",
           "url": "https://www.mirage2.org/about"
-        }
-      ],
-      "tryAt": [
+        },
         {
-          "name": "Official demo",
-          "url": "https://demo.dynamicslab.ai/chaos",
-          "note": "Linked from the official page; it did not load from our review location."
+          "label": "Original demo reference",
+          "url": "https://www.mirage2.org/demo"
         }
       ],
-      "checkedAt": "2026-10-23"
+      "tryAt": [],
+      "checkedAt": "2026-12-14",
+      "archiveNote": "The linked Dynamics Lab demo did not resolve during review. No replacement was verified."
     },
     {
       "id": "neural-world-models",
-      "name": "Neural World Models",
+      "name": "Navigation World Models (NWM)",
       "organization": "Meta (FAIR)",
       "released": "2024-12",
       "category": "Navigation",
@@ -1473,7 +1937,7 @@
       "weightsUrl": "https://huggingface.co/facebook/nwm",
       "weightLicense": "CC BY-NC 4.0 (per README)",
       "commercial": "Non-commercial",
-      "licenseNote": "Hugging Face metadata says CC BY 4.0, but the project README licenses code and weights under CC BY-NC 4.0. The stricter, non-commercial reading is shown.",
+      "licenseNote": "Hugging Face metadata lists CC BY 4.0. The authors explicitly apply CC BY-NC 4.0 to both code and weights in the README and supply the non-commercial license text. Resolve the discrepancy with the authors before commercial use.",
       "realtime": "Unverified",
       "howToRun": [
         "Clone facebookresearch/nwm and install the packages listed in the README.",
@@ -1489,10 +1953,14 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/facebook/nwm"
+        },
+        {
+          "label": "Project license",
+          "url": "https://github.com/facebookresearch/nwm/blob/main/LICENSE.md"
         }
       ],
       "tryAt": [],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "oasis",
@@ -1511,14 +1979,14 @@
       "weightsUrl": "https://huggingface.co/Etched/oasis-500m",
       "weightLicense": "mit",
       "commercial": "Permissive license declared",
-      "licenseNote": "The selected weight model card declares this license. Check the license text, dependencies and intended use before adoption.",
+      "licenseNote": "The 500M model card lists MIT. Access requires accepting the model repository's conditions. Check the hosted demo terms separately.",
       "realtime": "Author claim",
       "realtimeDetail": "The hosted demo runs in real time; the 500M release is a downscaled version.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
-          "label": "Project source",
-          "url": "https://github.com/etched-ai/open-oasis"
+          "label": "Decart and Etched release",
+          "url": "https://oasis-model.github.io/"
         },
         {
           "label": "Weights and model card",
@@ -1532,19 +2000,18 @@
           "note": "Listed destination; access, version and live capacity must be checked with the provider."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "oasis-3",
-      "name": "Oasis 3",
+      "name": "Oasis 3 Preview",
       "organization": "Decart",
       "category": "Driving",
-      "summary": "Oasis 3 is Decart's world model for physical AI, starting with driving: an agent's steering and movement commands go in, and synchronized multi-camera views of the road come back in real time. It is offered through a preview site and an API with a Python SDK.",
-      "controls": "Steering, movement and API control signals",
+      "summary": "Oasis 3 Preview simulates driving from a text description and a stream of driving actions. Each Python client call sends four throttle and steering pairs and returns four RGB frames per camera stream.",
+      "controls": "Text scene setup, throttle and steering via gRPC",
       "controlsDetail": [
-        "Steering and movement signals",
-        "API commands from an agent",
-        "Multi-camera views from one world state"
+        "A text description of the driving scene",
+        "Four throttle and steering pairs per inference call"
       ],
       "weights": "Not published in cited source",
       "weightsUrl": null,
@@ -1552,22 +2019,31 @@
       "commercial": "Service terms",
       "licenseNote": "Hosted service or research announcement. Service access does not grant a license to model weights.",
       "realtime": "Author claim",
-      "realtimeDetail": "22 fps at 512×768 with under 200 ms end-to-end latency.",
+      "realtimeDetail": "Decart describes real-time driving. Four frames per call is the API batch size, not a frame rate.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
           "label": "Official source",
           "url": "https://decart.ai/oasis"
+        },
+        {
+          "label": "Decart client guide",
+          "url": "https://docs.platform.decart.ai/models/realtime/oasis-3"
         }
       ],
       "tryAt": [
         {
-          "name": "Official",
-          "url": "https://oasis3-preview.decart.ai",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "name": "Decart API",
+          "url": "https://docs.platform.decart.ai/models/realtime/oasis-3",
+          "note": "The decart-oasis Python client requires a Decart API key."
+        },
+        {
+          "name": "Official demo",
+          "url": "https://oasis3-preview.decart.ai/",
+          "note": "Browser driving preview. Check API access separately."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "odyssey-2-pro",
@@ -1728,7 +2204,7 @@
       "organization": "PixVerse",
       "released": "2026-01-12",
       "category": "Video interaction",
-      "summary": "PixVerse R1 keeps generating a live audiovisual world that responds to prompts and chat while a session runs, including shared worlds for several people since April 2026. The public experience is on PixVerse's site; API access is limited to approved partners.",
+      "summary": "PixVerse R1 introduced continuous audiovisual generation steered by prompts and chat. PixVerse subsequently added avatars and shared sessions before announcing R2.",
       "controls": "Live prompts and chat in persistent, shared worlds",
       "controlsDetail": [
         "Live prompts",
@@ -1747,16 +2223,65 @@
         {
           "label": "Official source",
           "url": "https://pixverse.ai/en/blog/pixverse-r1-next-generation-real-time-world-model"
+        },
+        {
+          "label": "PixVerse R2 release",
+          "url": "https://pixverse.ai/en/blog/pixverse-introduces-r2-real-time-world-model"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14",
+      "archiveNote": "The public world experience now opens PixVerse R2. Ask PixVerse about any remaining R1 partner access."
+    },
+    {
+      "id": "pixverse-r2",
+      "name": "PixVerse R2",
+      "organization": "PixVerse",
+      "released": "2026-09-22",
+      "category": "Video interaction",
+      "summary": "PixVerse R2 accepts movement, text, audio and visual references as a world unfolds. In exploration mode, you can steer the character and prompt a change in the scene without restarting it.",
+      "controls": "Movement, camera direction, prompts, audio and visual references",
+      "controlsDetail": [
+        "Movement keys and camera direction in exploration mode",
+        "Text prompts or audio during generation",
+        "Visual references"
+      ],
+      "weights": "Not published in cited source",
+      "weightsUrl": null,
+      "weightLicense": "No public weight license verified",
+      "commercial": "Service terms",
+      "licenseNote": "Check the terms of the selected service for permitted uses and rights to generated content. Access does not grant rights to model weights.",
+      "realtime": "Author claim",
+      "realtimeDetail": "PixVerse describes continuous real-time audiovisual generation. The hosted Director mode works clip by clip.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "PixVerse R2 release",
+          "url": "https://pixverse.ai/en/blog/pixverse-introduces-r2-real-time-world-model"
+        },
+        {
+          "label": "Controls and modes",
+          "url": "https://pixverse.ai/en/model/pixverse-r2"
         }
       ],
       "tryAt": [
         {
-          "name": "Official",
+          "name": "PixVerse",
           "url": "https://world.pixverse.video/",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "note": "The available inputs vary by experience."
+        },
+        {
+          "name": "Reactor Director",
+          "url": "https://www.reactor.inc/models/pixverse-r2-director",
+          "note": "Direct a scene one clip at a time with text and reference images."
+        },
+        {
+          "name": "Reactor Persona",
+          "url": "https://www.reactor.inc/models/pixverse-r2-persona",
+          "note": "Create a character from an image and speak with it in a live call."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "rtfm",
@@ -1794,12 +2319,97 @@
       "checkedAt": "2026-10-23"
     },
     {
+      "id": "sana-robot-ar",
+      "name": "SANA-Robot AR Pretrain",
+      "organization": "NVIDIA (SANA team)",
+      "released": "2026-11",
+      "category": "Robotics",
+      "summary": "SANA-Robot AR predicts 32 actions and future video from the current observations and the history of an episode. This pretrained checkpoint is a starting point for fine-tuning on demonstrations from a particular robot.",
+      "controls": "Multi-view observations, robot state and a language instruction",
+      "controlsDetail": [
+        "Current camera views",
+        "The robot's measured state",
+        "A task description"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/Efficient-Large-Model/SANA-Robot-AR-Pretrain",
+      "weightLicense": "apache-2.0",
+      "commercial": "Permissive license declared",
+      "licenseNote": "The checkpoint excludes the Gemma 2 text encoder and LTX-2.3 video autoencoder. Review their separate terms before assembling the pipeline.",
+      "realtime": "Author claim",
+      "realtimeDetail": "The project reports real-time control with its optimized policies. The pretraining checkpoint needs adaptation before evaluating a particular task.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Robot-AR-Pretrain"
+        },
+        {
+          "label": "SANA-Robot project",
+          "url": "https://nvlabs.github.io/Sana/Robot/"
+        },
+        {
+          "label": "Training and inference",
+          "url": "https://github.com/NVlabs/Sana/tree/robot"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "sana-streaming",
+      "name": "SANA-Streaming",
+      "organization": "NVIDIA (SANA team)",
+      "released": "2026-06",
+      "category": "Video interaction",
+      "summary": "SANA-Streaming edits incoming video in response to a text instruction. The input footage supplies the motion, while the model changes the appearance of the frames as they arrive.",
+      "controls": "Source video and text editing instructions",
+      "controlsDetail": [
+        "A source stream or video clip",
+        "A text instruction describing the edit"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/Efficient-Large-Model/SANA-Streaming",
+      "weightLicense": "apache-2.0",
+      "commercial": "Permissive license declared",
+      "licenseNote": "Check the terms for additional pipeline components and the rights to the input footage.",
+      "realtime": "Author claim",
+      "realtimeDetail": "The authors describe real-time 720p editing on minute-scale video. Throughput depends on the complete editing pipeline.",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/Efficient-Large-Model/SANA-Streaming"
+        },
+        {
+          "label": "Project overview",
+          "url": "https://nvlabs.github.io/Sana/Streaming/"
+        },
+        {
+          "label": "SANA repository",
+          "url": "https://github.com/NVlabs/Sana"
+        },
+        {
+          "label": "Reactor retirement notice",
+          "url": "https://docs.reactor.inc/model-api-reference/sana-streaming/overview"
+        }
+      ],
+      "tryAt": [
+        {
+          "name": "Windflow",
+          "url": "https://windflow.online/models/sana-streaming",
+          "note": "Private-beta video editing profile. Confirm the source format and readiness before a session."
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "sana-wm",
       "name": "SANA-WM",
       "organization": "NVIDIA (SANA team)",
       "released": "2026-05",
       "category": "Navigation",
-      "summary": "SANA-WM is a 2.6B-parameter world model from NVIDIA's SANA team that follows a 6-DoF camera path for up to a minute of 720p video. A streaming variant and a hosted demo are available; the optional refiner builds on LTX-2.",
+      "summary": "SANA-WM uses an image, a prompt and a camera path to generate up to a minute of 720p video. The streaming checkpoint remains available. The earlier Reactor demo now displays a closure notice.",
       "controls": "6-DoF camera trajectory for minute-long 720p video",
       "controlsDetail": [
         "A starting image and prompt",
@@ -1821,16 +2431,54 @@
         {
           "label": "Weights and model card",
           "url": "https://huggingface.co/Efficient-Large-Model/SANA-WM_streaming"
-        }
-      ],
-      "tryAt": [
+        },
         {
-          "name": "Reactor demo",
-          "url": "https://sana-wm.reactor.inc/",
-          "note": "Demo linked from the official SANA repository."
+          "label": "Demo closure notice",
+          "url": "https://sana-wm.reactor.inc/"
         }
       ],
-      "checkedAt": "2026-10-23"
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "solaris",
+      "name": "Solaris",
+      "organization": "NYU VisionX",
+      "released": "2026-02",
+      "category": "Games",
+      "summary": "Solaris generates multiple players' views of a shared Minecraft environment. Its evaluation compares what different players see as their actions change the scene.",
+      "controls": "Multiple players' observations and aligned game actions",
+      "controlsDetail": [
+        "Starting views for the players",
+        "Each player's action sequence"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/nyu-visionx/solaris",
+      "weightLicense": "apache-2.0",
+      "commercial": "Permissive license declared",
+      "licenseNote": "The release also bundles components from Wan 2.1 and Matrix-Game. Verify their terms and any rights to game content separately.",
+      "realtime": "Unverified",
+      "howToRun": [
+        "Follow the Solaris repository's environment setup and download nyu-visionx/solaris into pretrained/.",
+        "Use the final solaris.pt checkpoint with the supplied inference configuration and evaluation data."
+      ],
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/nyu-visionx/solaris"
+        },
+        {
+          "label": "Project repository",
+          "url": "https://github.com/solaris-wm/solaris"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2602.22208"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "solarwm",
@@ -1854,6 +2502,42 @@
       "checkedAt": "2026-10-23"
     },
     {
+      "id": "syncworld-edge",
+      "name": "SyncWorld Edge",
+      "organization": "SyncWorld team",
+      "released": "2026-12",
+      "category": "Robotics",
+      "summary": "SyncWorld Edge predicts the visual consequences of actions using the Cosmos3 Edge backbone. A short calibration sequence shows how recorded actions move objects or the camera in a new setup.",
+      "controls": "Action sequences with visual calibration or interaction history",
+      "controlsDetail": [
+        "An observation and a sequence of actions",
+        "A calibration episode pairing frames with actions, or recent interaction history"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/yyuncong/SyncWorld-Edge",
+      "weightLicense": "OpenMDW-1.1",
+      "commercial": "Permissive license declared",
+      "licenseNote": "OpenMDW 1.1 permits commercial use. Redistributing model materials requires keeping the agreement and applicable notices of origin. Check any separately supplied components.",
+      "realtime": "Unverified",
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/yyuncong/SyncWorld-Edge"
+        },
+        {
+          "label": "SyncWorld project",
+          "url": "https://github.com/UMass-Embodied-AGI/SyncWorld"
+        },
+        {
+          "label": "OpenMDW 1.1 license",
+          "url": "https://openmdw.ai/license/1-1/"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "visko-orbis",
       "name": "Visko Orbis",
       "organization": "Visko",
@@ -1870,7 +2554,7 @@
       "commercial": "Service terms",
       "licenseNote": "Hosted service or research announcement. Service access does not grant a license to model weights.",
       "realtime": "Author claim",
-      "realtimeDetail": "Real-time generation. A hosted listing runs 832×480 at 18 fps in 1.8 s chunks.",
+      "realtimeDetail": "Visko describes live generation. Reactor applies prompt changes at chunk boundaries.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
@@ -1880,12 +2564,17 @@
       ],
       "tryAt": [
         {
-          "name": "Reactor",
-          "url": "https://www.reactor.inc/models/visko-orbis-stable",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "name": "Reactor Dynamic",
+          "url": "https://docs.reactor.inc/model-api-reference/visko-orbis-dynamic/overview",
+          "note": "The Dynamic endpoint accepts new prompts while streaming."
+        },
+        {
+          "name": "Reactor Stable",
+          "url": "https://docs.reactor.inc/model-api-reference/visko-orbis-stable/overview",
+          "note": "The Stable endpoint has its own session identifier and settings."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "vista",
@@ -1925,12 +2614,11 @@
       "name": "Vivix W1",
       "organization": "Vivix",
       "category": "Video interaction",
-      "summary": "Vivix W1 is a streaming model for worlds that evolve in real time, shaped by text, voice and motion. It is offered through an API priced per output second and a web playground; weights are not published.",
-      "controls": "Text, voice and motion",
+      "summary": "Vivix W1 streams a story that an application can steer while it plays. A WebSocket carries instructions, references and world state updates. The client plays the resulting video over HLS.",
+      "controls": "Live story instructions, reference media and world state changes",
       "controlsDetail": [
-        "Text",
-        "Voice",
-        "Motion"
+        "Opening images and story configuration",
+        "Instructions, references and state updates over WebSocket"
       ],
       "weights": "Not published in cited source",
       "weightsUrl": null,
@@ -1938,22 +2626,26 @@
       "commercial": "Service terms",
       "licenseNote": "Hosted service or research announcement. Service access does not grant a license to model weights.",
       "realtime": "Author claim",
-      "realtimeDetail": "Real-time generation; the published speed test covers clip generation, not live latency.",
+      "realtimeDetail": "Vivix describes continuous generation during playback. End-to-end delay also depends on the HLS player.",
       "measurement": "Not independently measured for this directory",
       "sources": [
         {
-          "label": "Official source",
-          "url": "https://platform.vivix.ai/vivix-w1-model/"
+          "label": "Streaming World guide",
+          "url": "https://docs.vivix.ai/streaming-world/configuration"
+        },
+        {
+          "label": "W1 product overview",
+          "url": "https://developers.vivix.ai/vivix-w1-model-black-friday/"
         }
       ],
       "tryAt": [
         {
-          "name": "Official API and playground",
-          "url": "https://platform.vivix.ai/vivix-w1-model/",
-          "note": "Listed destination; access, version and live capacity must be checked with the provider."
+          "name": "Vivix API",
+          "url": "https://docs.vivix.ai/streaming-world/api-references/sessions",
+          "note": "Use the Streaming World session API. The W1.2 video generation endpoint runs separate clip jobs."
         }
       ],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "waypoint-1-5",
@@ -2016,15 +2708,15 @@
     },
     {
       "id": "worldcrafter",
-      "name": "WorldCrafter",
+      "name": "WorldCrafter Base",
       "organization": "Tencent ARC",
       "category": "Navigation",
-      "controls": "Camera control with implicit 3D-aware memory",
+      "controls": "Camera control from an image or text prompt with learned 3D-aware memory",
       "weights": "Available",
       "weightsUrl": "https://huggingface.co/TencentARC/WorldCrafter-Base",
       "weightLicense": "Unverified",
       "commercial": "Unverified",
-      "licenseNote": "Neither the model card nor the repository states a license for the weights.",
+      "licenseNote": "No weight license was verified for Base. The separate Context adapter's MIT declaration does not establish rights to the Base transformer.",
       "realtime": "Unverified",
       "measurement": "Not independently measured for this directory",
       "sources": [
@@ -2038,7 +2730,52 @@
         }
       ],
       "tryAt": [],
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "worldcrafter-context",
+      "name": "WorldCrafter Context",
+      "organization": "WorldCrafter team",
+      "released": "2026-11-06",
+      "category": "Navigation",
+      "summary": "WorldCrafter Context steers the camera using an adapter and keeps earlier video frames as context. Researchers can use this intermediate checkpoint to try their own memory mechanism.",
+      "controls": "Camera trajectory and historical video latents",
+      "controlsDetail": [
+        "Camera controls for the UCPE adapter",
+        "Earlier video latents as context"
+      ],
+      "weights": "Available",
+      "weightsUrl": "https://huggingface.co/Drexubery/WorldCrafter-Context",
+      "weightLicense": "mit",
+      "commercial": "Permissive license declared",
+      "licenseNote": "The MIT declaration is for the Context release. It ships the adapter only. The Base transformer and Fast components are separate downloads whose licensing must be checked independently.",
+      "realtime": "Unverified",
+      "howToRun": [
+        "Download the Context adapter and the pinned Base and Fast components listed on its card.",
+        "Use the Base transformer with the Context camera adapter and Fast text encoder, tokenizer, VAE and scheduler.",
+        "Supply historical latents directly. The standard Base and Fast entry points do not load this combination automatically."
+      ],
+      "measurement": "Not independently measured for this directory",
+      "sources": [
+        {
+          "label": "Weights and model card",
+          "url": "https://huggingface.co/Drexubery/WorldCrafter-Context"
+        },
+        {
+          "label": "WorldCrafter release",
+          "url": "https://github.com/TencentARC/WorldCrafter"
+        },
+        {
+          "label": "Shared Base transformer",
+          "url": "https://huggingface.co/TencentARC/WorldCrafter-Base"
+        },
+        {
+          "label": "Shared Fast components",
+          "url": "https://huggingface.co/TencentARC/WorldCrafter-Fast"
+        }
+      ],
+      "tryAt": [],
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "worldplay2",

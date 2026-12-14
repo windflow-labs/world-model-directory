@@ -196,6 +196,10 @@
             "type": "string",
             "format": "date"
           },
+          "archiveNote": {
+            "type": "string",
+            "minLength": 1
+          },
           "organization": {
             "type": "string",
             "minLength": 1

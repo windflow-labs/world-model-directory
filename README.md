@@ -1,8 +1,8 @@
 # World Model Directory
 
-A source-linked directory of world models maintained by Windflow. The directory contains 56 entries spanning interactive video, navigation, games, driving, robotics and spatial worlds. Entries and providers are alphabetical, with no scores, sponsored placement or preferred hosting provider.
+A source-linked directory of world models maintained by Windflow. The directory contains 73 entries spanning interactive video, navigation, games, driving, robotics and spatial worlds. Entries and providers are alphabetical, with no scores, sponsored placement or preferred hosting provider.
 
-An entry needs at least one way to run or try the model: published weights, a public demo or a public API. Research announcements with none of these stay out until one exists, and withdrawn or empty weight repositories do not count.
+New entries require published weights, a public demo or a public API. Research announcements with none of these stay out until one exists, and withdrawn or empty weight repositories do not count. If access later changes, an `archiveNote` preserves the original release for citation. Filter on nonempty `tryAt` for hosted destinations.
 
 - `models.json`: the editable dataset.
 - `schema.json`: JSON Schema (2020-12) describing the data contract.
@@ -34,8 +34,8 @@ The original factual compilation and original text in this repository are offere
 
 ## Cite or download a snapshot
 
-Use a tagged release when citing the directory. The November 9, 2026 packaging release contains 56 entries from the November 3 source-review snapshot; it does not imply that every source was checked again on November 9.
+Use a tagged release when citing the directory. The December 14 snapshot adds 17 entries and revises 18. The other 38 retain their earlier `checkedAt` dates.
 
-> Windflow Labs. World Model Directory. Source snapshot 2026-11-03, packaging release v2026.11.09. https://github.com/windflow-labs/world-model-directory
+> Windflow Labs. World Model Directory. Source snapshot 2026-12-14, version v2026.12.14. https://github.com/windflow-labs/world-model-directory
 
 Download `models.json` for nested source/provider records or `exports/models.csv` for a flat table. The export preserves original field values; arrays are serialized as JSON inside their CSV cell. Collection-page realtime labels are author claims, not independent benchmarks.

@@ -19,7 +19,7 @@ configs:
 ---
 # Windflow World Model Directory
 
-A source-linked directory maintained by Windflow Labs, a model-hosting provider. This release packages 56 entries from the November 3, 2026 source snapshot. The packaging date is November 9. It is a directory of published facts, not a benchmark, leaderboard or training corpus.
+A source-linked directory maintained by Windflow Labs, a model-hosting provider. The December 14, 2026 snapshot contains 73 entries. Editors added 17 and revised 18. The remaining 38 retain their earlier review dates.
 
 ## Sources and collection
 
@@ -27,7 +27,7 @@ Editors summarize official model repositories, project pages, papers and selecte
 
 ## Data structure
 
-`models.json` contains nested source and hosted-destination records. `exports/models.csv` contains the same 56 entries with flat columns. The name `train` is the loader's single-table split; no training/evaluation partition or fitness for model training is implied.
+`models.json` contains nested source and hosted-destination records. `exports/models.csv` contains the same 73 entries with flat columns. The loader uses `train` as its single-table split. Use the JSON for detailed inputs, setup steps and performance context.
 
 | Column | Meaning |
 | --- | --- |
@@ -39,6 +39,7 @@ Editors summarize official model repositories, project pages, papers and selecte
 | sources | JSON array of primary-source labels and URLs |
 | tryAt | JSON array of observed hosting destinations and caveats |
 | checkedAt | Date this row's sources were reviewed |
+| archiveNote | Reason a previously listed release has no verified access today. Exclude these rows when shortlisting runnable releases. |
 
 Blank optional CSV fields mean no value was recorded. `Unverified` is an evidence gap, not proof of an absent capability. Read `schema.json` for enum meanings and constraints.
 
@@ -52,4 +53,4 @@ The sample reflects maintainer discovery and the inclusion rule requiring publis
 
 The original compilation and original factual summaries are offered under CC0 1.0. Linked models, source documents, weights, trademarks and third-party data retain their own terms. No linked weights or copied source documents are included here.
 
-Suggested citation: Windflow Labs, World Model Directory, source snapshot 2026-11-03, packaging release v2026.11.09, https://github.com/windflow-labs/world-model-directory . `snapshot.json` records file hashes; `CITATION.cff` provides citation metadata.
+Suggested citation: Windflow Labs, World Model Directory, source snapshot 2026-12-14, version v2026.12.14, https://github.com/windflow-labs/world-model-directory . `snapshot.json` records file hashes and `CITATION.cff` provides citation metadata.
